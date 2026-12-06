@@ -82,6 +82,7 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         SuperWindupSeconds = _buf.ReadFloat();
         SuperSpeedScale = _buf.ReadFloat();
         OneUpInset = _buf.ReadFloat();
+        Theme = _buf.ReadInt();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -353,6 +354,10 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// one_up_inset
     /// </summary>
     public readonly float OneUpInset;
+    /// <summary>
+    /// theme
+    /// </summary>
+    public readonly int Theme;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -430,6 +435,7 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "superWindupSeconds:" + SuperWindupSeconds + ","
         + "superSpeedScale:" + SuperSpeedScale + ","
         + "oneUpInset:" + OneUpInset + ","
+        + "theme:" + Theme + ","
         + "}";
     }
 }
