@@ -85,6 +85,8 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         SpreadAngleDegrees = _buf.ReadFloat();
         ItemOverflowGauge = _buf.ReadInt();
         Theme = _buf.ReadInt();
+        CapsuleStartSeconds = _buf.ReadFloat();
+        CapsuleDropWarnSeconds = _buf.ReadFloat();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -368,6 +370,14 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// theme
     /// </summary>
     public readonly int Theme;
+    /// <summary>
+    /// capsule_start_seconds
+    /// </summary>
+    public readonly float CapsuleStartSeconds;
+    /// <summary>
+    /// capsule_drop_warn_seconds
+    /// </summary>
+    public readonly float CapsuleDropWarnSeconds;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -448,6 +458,8 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "spreadAngleDegrees:" + SpreadAngleDegrees + ","
         + "itemOverflowGauge:" + ItemOverflowGauge + ","
         + "theme:" + Theme + ","
+        + "capsuleStartSeconds:" + CapsuleStartSeconds + ","
+        + "capsuleDropWarnSeconds:" + CapsuleDropWarnSeconds + ","
         + "}";
     }
 }
