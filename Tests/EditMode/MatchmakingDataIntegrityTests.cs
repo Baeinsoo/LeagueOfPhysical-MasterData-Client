@@ -85,7 +85,7 @@ namespace LOP.MasterData.Tests
             foreach (var m in tables.TbMap.DataList) { if (m.GameModeId == 5) { maps.Add(m); } }
             Assert.AreEqual(2, maps.Count);
             Assert.AreEqual(maps[0].ScenePath, maps[1].ScenePath);
-            Assert.IsTrue(maps.Exists(m => m.Code == "archery_catapult" && m.Name == "투석기 사냥"));
+            Assert.IsTrue(maps.Exists(m => m.Code == "archery_catapult" && m.Name == "과녁 팡팡"));
         }
     }
 }
