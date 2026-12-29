@@ -94,6 +94,9 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         GloveForcePerLevel = _buf.ReadFloat();
         RapidSeconds = _buf.ReadFloat();
         RapidReloadSeconds = _buf.ReadFloat();
+        DangerLimit = _buf.ReadInt();
+        SuddenDeathSeconds = _buf.ReadFloat();
+        ZoneTimeScale = _buf.ReadFloat();
     }
 
     public static KnockbackConfig DeserializeKnockbackConfig(ByteBuf _buf)
@@ -413,6 +416,18 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
     /// rapid_reload_seconds
     /// </summary>
     public readonly float RapidReloadSeconds;
+    /// <summary>
+    /// danger_limit
+    /// </summary>
+    public readonly int DangerLimit;
+    /// <summary>
+    /// sudden_death_seconds
+    /// </summary>
+    public readonly float SuddenDeathSeconds;
+    /// <summary>
+    /// zone_time_scale
+    /// </summary>
+    public readonly float ZoneTimeScale;
    
     public const int __ID__ = 1940728509;
     public override int GetTypeId() => __ID__;
@@ -502,6 +517,9 @@ public sealed partial class KnockbackConfig : Luban.BeanBase
         + "gloveForcePerLevel:" + GloveForcePerLevel + ","
         + "rapidSeconds:" + RapidSeconds + ","
         + "rapidReloadSeconds:" + RapidReloadSeconds + ","
+        + "dangerLimit:" + DangerLimit + ","
+        + "suddenDeathSeconds:" + SuddenDeathSeconds + ","
+        + "zoneTimeScale:" + ZoneTimeScale + ","
         + "}";
     }
 }
