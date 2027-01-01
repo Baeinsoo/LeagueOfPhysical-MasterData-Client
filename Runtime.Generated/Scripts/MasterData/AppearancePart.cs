@@ -41,7 +41,7 @@ public sealed partial class AppearancePart : Luban.BeanBase
     /// </summary>
     public readonly string Name;
     /// <summary>
-    /// asset_name(메시 이름의 뒷부분)
+    /// asset_name(메시 이름의 뒷부분. 얼굴형은 클라 HeadShapes의 이름)
     /// </summary>
     public readonly string AssetName;
     /// <summary>
