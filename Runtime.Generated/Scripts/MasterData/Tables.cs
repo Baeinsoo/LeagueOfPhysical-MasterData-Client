@@ -145,6 +145,10 @@ public partial class Tables
     /// CardRushConfig(카드 러시 시간&#183;봇 튜닝, 클서 공용)
     /// </summary>
     public TbCardRushConfig TbCardRushConfig {get; }
+    /// <summary>
+    /// 외형 부위표(얼굴형&#183;눈코입&#183;머리 모양)
+    /// </summary>
+    public TbAppearancePart TbAppearancePart {get; }
 
     public Tables(System.Func<string, ByteBuf> loader)
     {
@@ -181,6 +185,7 @@ public partial class Tables
         TbKnockbackZone = new TbKnockbackZone(loader("tbknockbackzone"));
         TbKnockbackMode = new TbKnockbackMode(loader("tbknockbackmode"));
         TbCardRushConfig = new TbCardRushConfig(loader("tbcardrushconfig"));
+        TbAppearancePart = new TbAppearancePart(loader("tbappearancepart"));
         ResolveRef();
     }
     
@@ -219,6 +224,7 @@ public partial class Tables
         TbKnockbackZone.ResolveRef(this);
         TbKnockbackMode.ResolveRef(this);
         TbCardRushConfig.ResolveRef(this);
+        TbAppearancePart.ResolveRef(this);
     }
 }
 

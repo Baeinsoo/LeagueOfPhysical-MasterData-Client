@@ -23,6 +23,7 @@ public sealed partial class Cosmetic : Luban.BeanBase
         Tier = _buf.ReadInt();
         Purchasable = _buf.ReadBool();
         IsDefault = _buf.ReadBool();
+        IsStarter = _buf.ReadBool();
         AssetKind = _buf.ReadString();
         AssetKey = _buf.ReadString();
         {int n0 = _buf.ReadSize(); Prices = new System.Collections.Generic.List<Price>(n0);for(var i0 = 0 ; i0 < n0 ; i0++) { Price _e0;  _e0 = global::LOP.MasterData.Price.DeserializePrice(_buf); Prices.Add(_e0);}}
@@ -62,6 +63,10 @@ public sealed partial class Cosmetic : Luban.BeanBase
     /// </summary>
     public readonly bool IsDefault;
     /// <summary>
+    /// is_starter(모두가 처음부터 가짐)
+    /// </summary>
+    public readonly bool IsStarter;
+    /// <summary>
     /// asset_kind
     /// </summary>
     public readonly string AssetKind;
@@ -92,6 +97,7 @@ public sealed partial class Cosmetic : Luban.BeanBase
         + "tier:" + Tier + ","
         + "purchasable:" + Purchasable + ","
         + "isDefault:" + IsDefault + ","
+        + "isStarter:" + IsStarter + ","
         + "assetKind:" + AssetKind + ","
         + "assetKey:" + AssetKey + ","
         + "prices:" + Luban.StringUtil.CollectionToString(Prices) + ","
