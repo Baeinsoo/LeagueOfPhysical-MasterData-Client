@@ -78,14 +78,14 @@ namespace LOP.MasterData.Tests
         }
 
         [Test]
-        public void 활쏘기는_절벽_양궁_하나다()
+        public void 활쏘기는_절벽_양궁_두_맵이고_세_발_맵이_먼저다()
         {
             var tables = MasterDataTestTableLoader.LoadTables();
             var maps = new List<GameMap>();
             foreach (var m in tables.TbMap.DataList) { if (m.GameModeId == 5) { maps.Add(m); } }
-            Assert.AreEqual(1, maps.Count);
-            Assert.AreEqual(7, maps[0].Id);
-            Assert.AreEqual("절벽 양궁", maps[0].Name);
+            Assert.AreEqual(2, maps.Count);
+            Assert.AreEqual((28, "절벽 양궁"), (maps[0].Id, maps[0].Name));
+            Assert.AreEqual((7, "절벽 양궁 한 발"), (maps[1].Id, maps[1].Name));
         }
     }
 }
